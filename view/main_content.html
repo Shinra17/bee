@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+
+    <title>For My Bee</title>
+    <link rel="stylesheet" href="/public/css/main_content.css">
+</head>
+<body>
+
+<main>
+
+    <section class="bee">
+        <h1>For My Bee 💙</h1>
+        <p>A special place just for you</p>
+    </section>
+
+    <header>
+        <nav>
+            <ul>
+                <li class="nav-item active" data-target="history">History</li>
+                <li class="nav-item" data-target="music">Music</li>
+                <li class="nav-item" data-target="gallery">Gallery</li>
+                <li class="nav-item" data-target="notes">Notes</li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="tab-content" id="history">
+        <h2>Our History</h2>
+
+        <h3>Our first meet up</h3>
+        <p><span>Date:</span> October 13, 2025</p>
+        <p><span>Time:</span> 5:28 PM</p>
+        <p><span>Place:</span> Pantalan, Gingoog City, Mis Or</p>
+
+        <h3>Second meet up</h3>
+        <p><span>Date:</span> October 15, 2025</p>
+        <p><span>Time:</span> 2:11 PM</p>
+        <p><span>Place:</span> Plaza, Gingoog City, Mis Or</p>
+
+        <h3>Some moments I forgot, but they’re in my heart 💗</h3>
+
+        <h3>Last meet up</h3>
+        <p><span>Date:</span> January 2, 2026</p>
+        <p><span>Time:</span> 6:32 PM</p>
+        <p><span>Place:</span> Coffee maybe / Plaza, Gingoog City, Mis Or</p>
+    </div>
+
+    <div class="tab-content" id="music" style="display: none;">
+        <h2>Music</h2>
+        <div class="songs">
+            <div class="song">
+                <span class="title">Dito Sa'kin</span>
+                <audio src="/public/audio/Dito Sa_kin - Earl Agustin (Official Lyric Video)(MP3_160K).mp3" controls></audio>
+            </div>
+
+            <div class="song">
+                <span class="title">Tibok</span>
+                <audio src="/public/audio/Tibok - Earl Agustin (AshBin Version Music Video)(MP3_160K).mp3" controls></audio>
+            </div>
+
+            <div class="song">
+                <span class="title">Pag-ibig ng Ikaw at Ako</span>
+                <audio src="/public/audio/Pag-ibig ng Ikaw at Ako - Earl Agustin (Visualizer)(MP3_160K).mp3" controls></audio>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="tab-content" id="gallery" style="display: none;">
+        <h2>Gallery</h2>
+        <h4>Ganda mo bee 😍</h4>
+        <div class="images1">
+            <div class="image">
+                <img src="/public/image/22.jpg" alt="">
+            </div>
+            <div class="image">
+                <img src="/public/image/11.jpg" alt="">
+            </div>
+            <div class="image">
+                <img src="/public/image/99.jpg" alt="">
+            </div>
+            <div class="image">
+                <img src="/public/image/88.jpg" alt="">
+            </div>
+            <div class="image">
+                <img src="/public/image/111.jpg" alt="">
+            </div>
+            <div class="image">
+                <img src="/public/image/33.jpg" alt="">
+            </div>
+        </div>
+        <div class="images2">
+            <div class="image">
+                <img src="/public/image/2.jpg" alt="">
+            </div>
+            <div class="image">
+                <img src="/public/image/1.jpg" alt="">
+            </div>
+            <div class="image">
+                <img src="/public/image/66.jpg" alt="">
+            </div>
+            <div class="image">
+                <img src="/public/image/00.jpg" alt="">
+            </div>
+            <div class="image">
+                <img src="/public/image/4.jpg" alt="">
+            </div>
+            <div class="image">
+                <img src="/public/image/3.jpg" alt="">
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-content" id="notes" style="display: none;">
+        <h2>Notes</h2>
+        <p>NOT NOW BUT SOON</p>
+    </div>
+
+</main>
+
+<script>
+const navItems = document.querySelectorAll('.nav-item');
+const tabContents = document.querySelectorAll('.tab-content');
+const header = document.querySelector('header');
+
+navItems.forEach(item => {
+    item.addEventListener('click', () => {
+        navItems.forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+
+        tabContents.forEach(content => content.style.display = 'none');
+
+        const targetId = item.dataset.target;
+        const targetContent = document.getElementById(targetId);
+        if (targetContent) targetContent.style.display = 'block';
+    });
+});
+
+window.addEventListener('scroll', () => {
+    if(window.scrollY > 0){
+        header.classList.add('scrolled');
+    } else {
+        header.classList.remove('scrolled');
+    }
+});
+
+
+</script>
+
+</body>
+</html>

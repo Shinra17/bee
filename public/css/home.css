@@ -1,0 +1,405 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Background */
+body {
+    min-height: 100vh;
+    font-family: 'Merriweather', serif;
+    background: linear-gradient(135deg, #ffe6f2 0%, #ffd1eb 50%, #ffb8e2 100%);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Center layout */
+main {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Card */
+.card {
+    width: 90%;
+    max-width: 420px;
+    height: 320px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow:
+        0 25px 50px rgba(255, 105, 180, 0.35),
+        0 8px 20px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+}
+
+/* Add subtle shine effect to card */
+.card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, 
+        #ff69b4, #ffb8e2, #ff69b4, #ffb8e2, #ff69b4);
+    border-radius: 30px;
+    z-index: -1;
+    opacity: 0.4;
+    filter: blur(8px);
+}
+
+/* Greeting text */
+.greetings {
+    flex: 1;
+    padding: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 28px;
+    line-height: 1.5;
+    color: #9b4b96;
+    background: linear-gradient(to bottom, 
+        rgba(255, 240, 248, 0.9) 0%,
+        rgba(255, 245, 250, 0.9) 100%);
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(255, 255, 255, 0.8);
+    position: relative;
+}
+
+/* Add decorative corner accents */
+.greetings::before,
+.greetings::after {
+    content: '💗';
+    position: absolute;
+    font-size: 24px;
+    opacity: 0.6;
+}
+
+.greetings::before {
+    top: 15px;
+    left: 20px;
+}
+
+.greetings::after {
+    bottom: 15px;
+    right: 20px;
+}
+
+/* Button area */
+.btn {
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to bottom, 
+        rgba(255, 240, 248, 0.5) 0%,
+        rgba(255, 245, 250, 0.3) 100%);
+    border-top: 1px solid rgba(255, 193, 243, 0.3);
+}
+
+/* Button */
+button {
+    width: 85%;
+    max-width: 300px;
+    height: 52px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #ff69b4 0%, #9b4b96 100%);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 
+        0 12px 30px rgba(255, 105, 180, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Button hover effect */
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 
+        0 20px 40px rgba(255, 105, 180, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    background: linear-gradient(135deg, #ff7bc5 0%, #a855a1 100%);
+}
+
+/* Button click effect */
+button:active {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 10px 20px rgba(255, 105, 180, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Button ripple effect */
+button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%);
+    transform-origin: 50% 50%;
+}
+
+button:focus:not(:active)::after {
+    animation: ripple 1s ease-out;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(0, 0);
+        opacity: 0.5;
+    }
+    100% {
+        transform: scale(20, 20);
+        opacity: 0;
+    }
+}
+
+/* ✨ Fade-in animation */
+.fade-in {
+    animation: fadeIn 1.8s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Add subtle pulse animation to card */
+@keyframes subtlePulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.01);
+    }
+}
+
+.card:hover {
+    animation: subtlePulse 2s ease-in-out infinite;
+}
+
+/* 💌 Floating hearts & sparkles */
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.hearts span {
+    position: absolute;
+    bottom: -60px;
+    animation: floatUp linear infinite;
+    opacity: 0;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+    z-index: 1;
+}
+
+/* Randomize positions, sizes & speed */
+.hearts span:nth-child(odd) {
+    animation-duration: 12s;
+    font-size: 20px;
+}
+
+.hearts span:nth-child(even) {
+    animation-duration: 16s;
+    font-size: 24px;
+}
+
+.hearts span:nth-child(3n) {
+    animation-duration: 20s;
+    font-size: 28px;
+}
+
+.hearts span:nth-child(4n) {
+    animation-duration: 24s;
+    font-size: 18px;
+}
+
+.hearts span:nth-child(5n) {
+    animation-duration: 28s;
+    font-size: 22px;
+}
+
+/* Horizontal distribution with better spread */
+.hearts span:nth-child(1)  { left: 3%;  animation-delay: 0s; }
+.hearts span:nth-child(2)  { left: 8%;  animation-delay: 2s; }
+.hearts span:nth-child(3)  { left: 13%; animation-delay: 4s; }
+.hearts span:nth-child(4)  { left: 18%; animation-delay: 1s; }
+.hearts span:nth-child(5)  { left: 23%; animation-delay: 3s; }
+.hearts span:nth-child(6)  { left: 28%; animation-delay: 5s; }
+.hearts span:nth-child(7)  { left: 33%; animation-delay: 2s; }
+.hearts span:nth-child(8)  { left: 38%; animation-delay: 4s; }
+.hearts span:nth-child(9)  { left: 43%; animation-delay: 6s; }
+.hearts span:nth-child(10) { left: 48%; animation-delay: 1s; }
+.hearts span:nth-child(11) { left: 53%; animation-delay: 3s; }
+.hearts span:nth-child(12) { left: 58%; animation-delay: 5s; }
+.hearts span:nth-child(13) { left: 63%; animation-delay: 2s; }
+.hearts span:nth-child(14) { left: 68%; animation-delay: 4s; }
+.hearts span:nth-child(15) { left: 73%; animation-delay: 6s; }
+.hearts span:nth-child(16) { left: 78%; animation-delay: 1s; }
+.hearts span:nth-child(17) { left: 83%; animation-delay: 3s; }
+.hearts span:nth-child(18) { left: 88%; animation-delay: 5s; }
+.hearts span:nth-child(19) { left: 93%; animation-delay: 2s; }
+.hearts span:nth-child(20) { left: 6%;  animation-delay: 7s; }
+.hearts span:nth-child(21) { left: 21%; animation-delay: 8s; }
+.hearts span:nth-child(22) { left: 36%; animation-delay: 9s; }
+.hearts span:nth-child(23) { left: 51%; animation-delay: 10s; }
+.hearts span:nth-child(24) { left: 66%; animation-delay: 11s; }
+.hearts span:nth-child(25) { left: 81%; animation-delay: 12s; }
+
+/* Floating animation with rotation */
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-120vh) rotate(360deg) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .card {
+        height: 300px;
+        border-radius: 24px;
+    }
+    
+    .greetings {
+        font-size: 24px;
+        padding: 24px;
+    }
+    
+    .greetings::before,
+    .greetings::after {
+        font-size: 20px;
+    }
+    
+    .greetings::before {
+        top: 12px;
+        left: 15px;
+    }
+    
+    .greetings::after {
+        bottom: 12px;
+        right: 15px;
+    }
+    
+    .btn {
+        height: 90px;
+    }
+    
+    button {
+        height: 48px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        height: 280px;
+        border-radius: 20px;
+    }
+    
+    .greetings {
+        font-size: 22px;
+        padding: 20px;
+        line-height: 1.4;
+    }
+    
+    .greetings::before,
+    .greetings::after {
+        font-size: 18px;
+    }
+    
+    .greetings::before {
+        top: 10px;
+        left: 10px;
+    }
+    
+    .greetings::after {
+        bottom: 10px;
+        right: 10px;
+    }
+    
+    .btn {
+        height: 80px;
+    }
+    
+    button {
+        height: 44px;
+        font-size: 14px;
+        width: 90%;
+    }
+    
+    /* Adjust hearts size for mobile */
+    .hearts span:nth-child(odd) {
+        font-size: 18px;
+    }
+    
+    .hearts span:nth-child(even) {
+        font-size: 22px;
+    }
+    
+    .hearts span:nth-child(3n) {
+        font-size: 24px;
+    }
+}
+
+/* Landscape mode adjustments */
+@media (max-height: 600px) and (orientation: landscape) {
+    .card {
+        height: 240px;
+        max-width: 350px;
+    }
+    
+    .greetings {
+        font-size: 20px;
+        padding: 16px;
+    }
+    
+    .btn {
+        height: 70px;
+    }
+    
+    button {
+        height: 40px;
+        font-size: 14px;
+    }
+}
